@@ -1,0 +1,92 @@
+{
+  "name": "Resume Screening Automation",
+  "projectId": "48fd9b96-41a5-45cb-b8eb-0c0b62ff1ad7",
+  "main": "Main.xaml",
+  "dependencies": {
+    "UiPath.DocumentUnderstanding.Activities": "2.17.2",
+    "UiPath.Excel.Activities": "3.5.1",
+    "UiPath.IntegrationService.Activities": "1.25.0",
+    "UiPath.Mail.Activities": "2.8.10",
+    "UiPath.PDF.Activities": "4.1.0-preview",
+    "UiPath.System.Activities": "26.4.0-preview",
+    "UiPath.WebAPI.Activities": "2.4.0"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "26.0.0.0",
+  "projectVersion": "1.0.1",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": false,
+    "supportsPersistence": false,
+    "workflowSerialization": "NewtonsoftJson",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "55a648cb-c462-42ce-a990-4073d2558539",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "FetchEmails.xaml",
+      "uniqueId": "cea319de-32dd-4c79-bfd0-a3d0ccb165b8",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "AnalyzeJobRequirements.xaml",
+      "uniqueId": "b28e3af7-f555-409d-befe-9d1483e8fbba",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "ScreenAndSegregateResumes.xaml",
+      "uniqueId": "f5b8456a-7e38-4884-9fa9-413430e1b2b7",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "FormatExcel.xaml",
+      "uniqueId": "9c3909ce-9971-4131-b7e5-2b8649cf2574",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "SendNotifications.xaml",
+      "uniqueId": "3a7fdd3f-37f9-4aba-85e6-bf4d8d4fb0e3",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Portable"
+}

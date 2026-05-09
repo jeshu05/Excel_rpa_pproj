@@ -1,0 +1,330 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SendNotifications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:um="clr-namespace:UiPath.Mail;assembly=UiPath.Mail" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="UiPathEventConnector" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEvent" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectType" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectId" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathAdditionalEventData" Type="InArgument(x:String)" />
+    <x:Property Name="in_ScreenedResultsDT" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_ExcelFilePath" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:SendNotifications.UiPathEventConnector>
+    <InArgument x:TypeArguments="x:String" />
+  </this:SendNotifications.UiPathEventConnector>
+  <this:SendNotifications.UiPathEvent>
+    <InArgument x:TypeArguments="x:String" />
+  </this:SendNotifications.UiPathEvent>
+  <this:SendNotifications.UiPathEventObjectType>
+    <InArgument x:TypeArguments="x:String" />
+  </this:SendNotifications.UiPathEventObjectType>
+  <this:SendNotifications.UiPathEventObjectId>
+    <InArgument x:TypeArguments="x:String" />
+  </this:SendNotifications.UiPathEventObjectId>
+  <this:SendNotifications.UiPathAdditionalEventData>
+    <InArgument x:TypeArguments="x:String" />
+  </this:SendNotifications.UiPathAdditionalEventData>
+  <this:SendNotifications.in_ScreenedResultsDT>
+    <InArgument x:TypeArguments="sd:DataTable" />
+  </this:SendNotifications.in_ScreenedResultsDT>
+  <this:SendNotifications.in_ExcelFilePath>
+    <InArgument x:TypeArguments="x:String" />
+  </this:SendNotifications.in_ExcelFilePath>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>SendNotifications_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap:VirtualizedContainerService.HintSize="828.2,720" sap2010:WorkflowViewState.IdRef="Sequence_5">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="emailSent" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ManualTrigger Result="{x:Null}" DisplayName="Manual Trigger" sap:VirtualizedContainerService.HintSize="510.4,68" sap2010:WorkflowViewState.IdRef="ManualTrigger_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ManualTrigger>
+    <ui:LogMessage DisplayName="Log start of notifications." sap:VirtualizedContainerService.HintSize="510.4,48" sap2010:WorkflowViewState.IdRef="LogMessage_1">
+      <ui:LogMessage.Level>
+        <InArgument x:TypeArguments="ui:LogLevel">
+          <Literal x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="Literal_1" Value="Info" />
+        </InArgument>
+      </ui:LogMessage.Level>
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;SendNotifications: Starting email notifications for &quot; &amp; in_ScreenedResultsDT.Rows.Count.ToString() &amp; &quot; candidates...&quot;" sap2010:WorkflowViewState.IdRef="VBV_1" />
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DisplayName="Iterate through each screened candidate." sap:VirtualizedContainerService.HintSize="510.4,384" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Process candidate row." sap:VirtualizedContainerService.HintSize="510.4,312" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <If DisplayName="Send invite only to Eligible candidates." sap:VirtualizedContainerService.HintSize="480,264" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Condition>
+                <InArgument x:TypeArguments="x:Boolean">
+                  <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="CurrentRow(&quot;Status&quot;).ToString().Equals(&quot;Eligible&quot;)" sap2010:WorkflowViewState.IdRef="VBV_2" />
+                </InArgument>
+              </If.Condition>
+              <If.Then>
+                <Sequence DisplayName="Send interview invite." sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <ui:LogMessage DisplayName="Log candidate email being sent." sap2010:WorkflowViewState.IdRef="LogMessage_3">
+                    <ui:LogMessage.Level>
+                      <InArgument x:TypeArguments="ui:LogLevel">
+                        <Literal x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="Literal_20" Value="Info" />
+                      </InArgument>
+                    </ui:LogMessage.Level>
+                    <ui:LogMessage.Message>
+                      <InArgument x:TypeArguments="x:Object">
+                        <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;Sending invite to eligible candidate: &quot; &amp; CurrentRow(&quot;CandidateName&quot;).ToString() &amp; &quot; (&quot; &amp; CurrentRow(&quot;Email&quot;).ToString() &amp; &quot;)&quot;" sap2010:WorkflowViewState.IdRef="VBV_9" />
+                      </InArgument>
+                    </ui:LogMessage.Message>
+                  </ui:LogMessage>
+                  <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" AttachmentInputMode="Existing" ConnectionMode="LegacyConfiguration" DisplayName="Send interview invitation to eligible candidate." EnableSSL="True" sap:VirtualizedContainerService.HintSize="449.6,48" sap2010:WorkflowViewState.IdRef="SendMail_1" IsBodyHtml="False" SecureConnection="StartTls" UseISConnection="False" UseRichTextEditor="False">
+                    <ui:SendMail.Action>
+                      <InArgument x:TypeArguments="um:MailAction">
+                        <Literal x:TypeArguments="um:MailAction" sap2010:WorkflowViewState.IdRef="Literal_2" />
+                      </InArgument>
+                    </ui:SendMail.Action>
+                    <ui:SendMail.AttachmentsBackup>
+                      <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </ui:SendMail.AttachmentsBackup>
+                    <ui:SendMail.Body>
+                      <InArgument x:TypeArguments="x:String">
+                        <VisualBasicValue x:TypeArguments="x:String" ExpressionText="String.Format(&quot;Dear {0},{1}{1}Congratulations! You have been shortlisted for the position.{1}{1}Your interview is scheduled for May 20, 2026 at 10:00 AM IST.{1}Join here: https://meet.google.com/resume-screening-interview{1}{1}Best regards,{1}HR Team&quot;, CurrentRow(&quot;CandidateName&quot;).ToString(), Environment.NewLine)" sap2010:WorkflowViewState.IdRef="VBV_3" />
+                      </InArgument>
+                    </ui:SendMail.Body>
+                    <ui:SendMail.ConnectionDetailsBackupSlot>
+                      <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </ui:SendMail.ConnectionDetailsBackupSlot>
+                    <ui:SendMail.ContinueOnError>
+                      <InArgument x:TypeArguments="x:Boolean">
+                        <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal_COE_1" Value="True" />
+                      </InArgument>
+                    </ui:SendMail.ContinueOnError>
+                    <ui:SendMail.Files>
+                      <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                    </ui:SendMail.Files>
+                    <ui:SendMail.From>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_3">pradeep.vg.2024.cse@rajalakshmi.edu.in</Literal>
+                      </InArgument>
+                    </ui:SendMail.From>
+                    <ui:SendMail.IgnoreCRL>
+                      <InArgument x:TypeArguments="x:Boolean">
+                        <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal_4" />
+                      </InArgument>
+                    </ui:SendMail.IgnoreCRL>
+                    <ui:SendMail.Password>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_5">rrwn qcvp dkis soxj</Literal>
+                      </InArgument>
+                    </ui:SendMail.Password>
+                    <ui:SendMail.Port>
+                      <InArgument x:TypeArguments="x:Int32">
+                        <Literal x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="Literal_6" Value="587" />
+                      </InArgument>
+                    </ui:SendMail.Port>
+                    <ui:SendMail.Server>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_7">smtp.gmail.com</Literal>
+                      </InArgument>
+                    </ui:SendMail.Server>
+                    <ui:SendMail.Subject>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_8">Interview Invitation - You Have Been Shortlisted!</Literal>
+                      </InArgument>
+                    </ui:SendMail.Subject>
+                    <ui:SendMail.To>
+                      <InArgument x:TypeArguments="x:String">
+                        <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CurrentRow(&quot;Email&quot;).ToString()" sap2010:WorkflowViewState.IdRef="VBV_4" />
+                      </InArgument>
+                    </ui:SendMail.To>
+                  </ui:SendMail>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Not eligible - skip." sap2010:WorkflowViewState.IdRef="Sequence_3" />
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+      <ui:ForEachRow.DataTable>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="in_ScreenedResultsDT" sap2010:WorkflowViewState.IdRef="VBV_5" />
+        </InArgument>
+      </ui:ForEachRow.DataTable>
+    </ui:ForEachRow>
+    <ui:LogMessage DisplayName="Log start of HR report email." sap2010:WorkflowViewState.IdRef="LogMessage_HR_pre">
+      <ui:LogMessage.Level>
+        <InArgument x:TypeArguments="ui:LogLevel">
+          <Literal x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="Literal_19" Value="Info" />
+        </InArgument>
+      </ui:LogMessage.Level>
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;Sending Excel screening report to HR: &quot; &amp; in_ExcelFilePath" sap2010:WorkflowViewState.IdRef="VBV_10" />
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
+    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" AttachmentInputMode="FilePaths" ConnectionMode="LegacyConfiguration" DisplayName="Send the resume screening report to the HR team." EnableSSL="True" sap:VirtualizedContainerService.HintSize="510.4,48" sap2010:WorkflowViewState.IdRef="SendMail_2" IsBodyHtml="False" SecureConnection="StartTls" UseISConnection="False" UseRichTextEditor="False">
+      <ui:SendMail.Action>
+        <InArgument x:TypeArguments="um:MailAction">
+          <Literal x:TypeArguments="um:MailAction" sap2010:WorkflowViewState.IdRef="Literal_9" />
+        </InArgument>
+      </ui:SendMail.Action>
+      <ui:SendMail.AttachmentsBackup>
+        <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="FilePaths">
+          <usau:BackupSlot.BackupValues>
+            <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </ui:SendMail.AttachmentsBackup>
+      <ui:SendMail.AttachmentsCollection>
+        <InArgument x:TypeArguments="scg:IEnumerable(x:String)">
+          <VisualBasicValue x:TypeArguments="scg:IEnumerable(x:String)" ExpressionText="New List(Of String)() From {in_ExcelFilePath}" sap2010:WorkflowViewState.IdRef="VBV_6" />
+        </InArgument>
+      </ui:SendMail.AttachmentsCollection>
+      <ui:SendMail.Body>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_10">Dear HR Team, Please find attached the resume screening report for your review. The report contains the list of all screened candidates with their scores and eligibility status. Best regards, Resume Screening Bot</Literal>
+        </InArgument>
+      </ui:SendMail.Body>
+      <ui:SendMail.ConnectionDetailsBackupSlot>
+        <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+          <usau:BackupSlot.BackupValues>
+            <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </ui:SendMail.ConnectionDetailsBackupSlot>
+      <ui:SendMail.ContinueOnError>
+        <InArgument x:TypeArguments="x:Boolean">
+          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal_COE_2" Value="True" />
+        </InArgument>
+      </ui:SendMail.ContinueOnError>
+      <ui:SendMail.Files>
+        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+      </ui:SendMail.Files>
+      <ui:SendMail.From>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_11">pradeep.vg.2024.cse@rajalakshmi.edu.in</Literal>
+        </InArgument>
+      </ui:SendMail.From>
+      <ui:SendMail.IgnoreCRL>
+        <InArgument x:TypeArguments="x:Boolean">
+          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal_12" />
+        </InArgument>
+      </ui:SendMail.IgnoreCRL>
+      <ui:SendMail.Password>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_13">rrwn qcvp dkis soxj</Literal>
+        </InArgument>
+      </ui:SendMail.Password>
+      <ui:SendMail.Port>
+        <InArgument x:TypeArguments="x:Int32">
+          <Literal x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="Literal_14" Value="587" />
+        </InArgument>
+      </ui:SendMail.Port>
+      <ui:SendMail.Server>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_15">smtp.gmail.com</Literal>
+        </InArgument>
+      </ui:SendMail.Server>
+      <ui:SendMail.Subject>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="String.Format(&quot;Resume Screening Report - {0}&quot;, Date.Now.ToString(&quot;dd-MMM-yyyy&quot;))" sap2010:WorkflowViewState.IdRef="VBV_7" />
+        </InArgument>
+      </ui:SendMail.Subject>
+      <ui:SendMail.To>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal_16">pradeep.vg.2024.cse@rajalakshmi.edu.in</Literal>
+        </InArgument>
+      </ui:SendMail.To>
+    </ui:SendMail>
+    <ui:LogMessage DisplayName="Log completion of all notifications." sap:VirtualizedContainerService.HintSize="510.4,48" sap2010:WorkflowViewState.IdRef="LogMessage_2">
+      <ui:LogMessage.Level>
+        <InArgument x:TypeArguments="ui:LogLevel">
+          <Literal x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="Literal_17" Value="Info" />
+        </InArgument>
+      </ui:LogMessage.Level>
+      <ui:LogMessage.Message>
+        <InArgument x:TypeArguments="x:Object">
+          <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;SendNotifications: Completed. Excel report path: &quot; &amp; in_ExcelFilePath" sap2010:WorkflowViewState.IdRef="VBV_8" />
+        </InArgument>
+      </ui:LogMessage.Message>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

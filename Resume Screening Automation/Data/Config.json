@@ -1,0 +1,25 @@
+{
+  "IMAP_Host": "imap.gmail.com",
+  "IMAP_Port": 993,
+  "SMTP_Host": "smtp.gmail.com",
+  "SMTP_Port": 587,
+  "Email_Address": "pradeep.vg.2024.cse@rajalakshmi.edu.in",
+  "Email_Password": "rrwn qcvp dkis soxj",
+  "HR_Email": "pradeep.vg.2024.cse@rajalakshmi.edu.in",
+  "EligibilityThreshold": 50,
+  "MeetingLink": "https://meet.google.com/resume-screening-interview",
+  "InterviewDate": "May 20, 2026",
+  "InterviewTime": "10:00 AM IST",
+  "CompanyName": "Rajalakshmi Engineering College",
+  "JobRole": "Software Engineer",
+  "OutputFolder": "Data",
+  "ResumesFolder": "Data\\Resumes",
+  "JobRequirements": [
+    { "Skill": "Python",          "MinExperience": 1, "MustHave": true,  "Weight": 25 },
+    { "Skill": "Java",            "MinExperience": 1, "MustHave": false, "Weight": 20 },
+    { "Skill": "SQL",             "MinExperience": 1, "MustHave": true,  "Weight": 20 },
+    { "Skill": "Machine Learning","MinExperience": 0, "MustHave": false, "Weight": 15 },
+    { "Skill": "Communication",   "MinExperience": 0, "MustHave": false, "Weight": 10 },
+    { "Skill": "Problem Solving", "MinExperience": 0, "MustHave": false, "Weight": 10 }
+  ]
+}

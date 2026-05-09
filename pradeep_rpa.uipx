@@ -1,0 +1,17 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.04.0",
+  "SolutionId": "74e11fde-9d14-4ec5-0ac3-08deacfb8a7f",
+  "Projects": [
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Agent/project.uiproj",
+      "Id": "9262f20e-1956-4494-a68e-a0e008d06424"
+    },
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "Resume Screening Automation/project.uiproj",
+      "Id": "8b569afb-531e-4fa4-be90-8c7ec5b69633"
+    }
+  ]
+}

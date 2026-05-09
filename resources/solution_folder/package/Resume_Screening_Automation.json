@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Resume Screening Automation",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "8b569afb-531e-4fa4-be90-8c7ec5b69633",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Resume Screening Automation",
+      "description": null
+    },
+    "locks": [],
+    "key": "d793babc-2f5b-41a1-b14b-9daf5eb31d8d"
+  }
+}
